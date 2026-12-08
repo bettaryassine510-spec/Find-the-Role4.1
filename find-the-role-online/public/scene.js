@@ -27,9 +27,16 @@ window.ftrYaw=()=>yaw;const actors=new Map();let state=null, mode='orbit', phase
 function actor(p,i,n){let g=new T.Group();world.add(g);let a=i*2*Math.PI/n;g.position.set(Math.sin(a)*3.25,0,Math.cos(a)*3.25);g.rotation.y=a+Math.PI;const cloth=mat(palette[i]),skin=mat(skins[i]),hair=mat([0x30221d,0x171419,0x4c3023,0x25201e,0x855735,0x211b1b][i]);box(.86,.14,.85,wood,0,.84,0,g);box(.88,1.35,.14,dark,0,1.36,-.46,g);for(let x of [-.32,.32])for(let z of [-.32,.32])box(.09,.82,.09,wood,x,.42,z,g);ball(.42,.53,.28,cloth,0,1.43,0,g);// OFPPT-inspired light-grey vocational workshop blouses for every participant, including bots.
 box(.79,.91,.47,cloth,0,1.4,.10,g);box(.75,.47,.49,cloth,0,1.00,.11,g);
 const lapel=mat(0xf6f8f9),seam=mat(0x9faeba),patchBlue=mat(0x277da8),patchGreen=mat(0x4a9c53);
-let lapelLeft=box(.21,.39,.06,lapel,-.12,1.73,.36,g);lapelLeft.rotation.z=-.46;
-let lapelRight=box(.21,.39,.06,lapel,.12,1.73,.36,g);lapelRight.rotation.z=.46;
+
+box(.19,.09,.055,lapel,-.115,1.84,.36,g);
+
+
+box(.19,.09,.055,lapel,.115,1.84,.36,g);
+
 box(.025,.73,.015,seam,0,1.27,.372,g);
+                      for(let y of [1.65,1.48,1.31,1.14]){
+  ball(.018,.018,.012,dark,0,y,.393,g);
+}
 for(const x of [-.25,.25]){box(.24,.19,.02,lapel,x,1.14,.364,g);box(.21,.02,.023,seam,x,1.2,.38,g);}
 box(.16,.055,.02,patchGreen,-.21,1.57,.376,g);box(.14,.055,.022,patchBlue,-.20,1.51,.379,g);
 // The large blue/green work-school emblem on each character's back.
